@@ -50,4 +50,4 @@ foreach f $files {
     }
 }
 puts "Tong so phep nhan sai: $tong"
-puts {So lan PASS: $so_pass/[llength $files]}
+puts "So lan PASS: $so_pass/[llength $files]"
