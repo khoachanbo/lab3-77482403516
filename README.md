@@ -1,5 +1,5 @@
 Nguyen Anh Khoa - 77482403516
-# Bộ nhân mul16 – <Họ tên>, <MSSV>
+# Bộ nhân mul16 – Nguyen Anh Khoa, 77482403516 <MSSV>
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
