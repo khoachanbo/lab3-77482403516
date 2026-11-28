@@ -3,7 +3,7 @@
 
 TOP    = mul16
 TB_TOP = tb_mul16_smoke
-RTL   := $(wildcard rtl/*.v)
+RTL   := $(wildcard rtl/*.sv rtl/*.v)
 TB    := $(wildcard tb/*.sv)
 
 # Tham so cho lenh trace; ghi de duoc: make trace A=200 B=7 W=8
@@ -14,7 +14,7 @@ W ?= 4
 .PHONY: help lint sim sim-icarus wave trace logs count
 
 help:
-    @echo "make lint        kiem tra RTL bang Verilator"
+	@echo "make lint        kiem tra RTL bang Verilator"
 	@echo "make sim         mo phong $(TB_TOP) bang Verilator"
 	@echo "make sim-icarus  mo phong bang Icarus Verilog"
 	@echo "make wave        mo sim/dump.vcd bang GTKWave"
@@ -29,7 +29,7 @@ lint:
 sim:
 	@mkdir -p sim
 	verilator --binary --timing --trace -Wno-fatal -j 0 --top-module $(TB_TOP) -Mdir sim/obj $(RTL) $(TB)
-	./sim/obj/V$(TOP)
+	./sim/obj/V$(TB_TOP)
 
 sim/$(TB_TOP).vvp: $(RTL) $(TB)
 	@mkdir -p sim
