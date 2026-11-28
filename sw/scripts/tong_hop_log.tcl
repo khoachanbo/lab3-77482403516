@@ -43,7 +43,7 @@ foreach f $files {
     lassign [doc_log $f] commit ket_qua sai
     puts [format "%-12s %-9s %-8s %s" [file tail $f] $commit $ket_qua $sai]
     if {[string is integer -strict $sai]} {
-        set tong $tong + $sai
+        incr tong $sai
     }
     if {$ket_qua eq "PASS"} {
         incr so_pass
