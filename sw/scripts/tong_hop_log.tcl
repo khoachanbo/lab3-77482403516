@@ -30,7 +30,7 @@ if {$argc >= 1} {
     set thu_muc [lindex $argv 0]
 }
 
-set files [lsort [glob -nocomplain $thu_muc/*.txt]]
+set files [lsort [glob -nocomplain $thu_muc/*.log]]
 if {[llength $files] == 0} {
     puts "Khong tim thay file log nao trong $thu_muc"
     exit 1
@@ -43,11 +43,11 @@ foreach f $files {
     lassign [doc_log $f] commit ket_qua sai
     puts [format "%-12s %-9s %-8s %s" [file tail $f] $commit $ket_qua $sai]
     if {[string is integer -strict $sai]} {
-        set tong $tong + $sai
+        incr tong $sai
     }
     if {$ket_qua eq "PASS"} {
         incr so_pass
     }
 }
 puts "Tong so phep nhan sai: $tong"
-puts {So lan PASS: $so_pass/[llength $files]}
+puts "So lan PASS: $so_pass/[llength $files]"
