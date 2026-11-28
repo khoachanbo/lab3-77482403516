@@ -30,7 +30,7 @@ if {$argc >= 1} {
     set thu_muc [lindex $argv 0]
 }
 
-set files [lsort [glob -nocomplain $thu_muc/*.txt]]
+set files [lsort [glob -nocomplain $thu_muc/*.log]]
 if {[llength $files] == 0} {
     puts "Khong tim thay file log nao trong $thu_muc"
     exit 1
